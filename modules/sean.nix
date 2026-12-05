@@ -7,11 +7,14 @@
 {
   imports = [ inputs.home-manager.nixosModules.home-manager ];
 
-  users.users.sean = {
-    isNormalUser = true;
-    hashedPasswordFile = config.sops.secrets.sean-password.path;
-    extraGroups = [ "wheel" ];
-    shell = pkgs.fish;
+  users = {
+    mutableUsers = false;
+    users.sean = {
+      isNormalUser = true;
+      hashedPasswordFile = config.sops.secrets.sean-password.path;
+      extraGroups = [ "wheel" ];
+      shell = pkgs.fish;
+    };
   };
 
   sops.secrets.sean-password = {
@@ -19,8 +22,6 @@
     format = "binary";
     neededForUsers = true;
   };
-
-  users.mutableUsers = false;
 
   programs.fish = {
     enable = true;

@@ -22,6 +22,7 @@
     ./nixos/secrets.nix
     ./nixos/virtualisation.nix
     ./nixos/wifi.nix
+
     ./sean.nix
   ];
 
