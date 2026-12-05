@@ -34,15 +34,7 @@
     graphics.extraPackages = [ pkgs.intel-media-driver ];
   };
 
-  boot = {
-    initrd.availableKernelModules = [
-      "nvme"
-      "thunderbolt"
-      "xhci_pci"
-      "usbhid"
-    ];
-    kernelModules = [ "kvm-intel" ];
-  };
+  boot.initrd.availableKernelModules = [ "thunderbolt" ];
 
   system.stateVersion = "26.11";
 }
