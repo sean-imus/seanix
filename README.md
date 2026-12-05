@@ -19,47 +19,19 @@ saying what it does.
 - `assets/` — wallpaper
 - `install/` — installer scripts and the Ventoy theme, copied onto the install USB stick
 
-### System modules (`modules/nixos/`)
-
-| Module | What it does |
-|---|---|
-| `audio.nix` | PipeWire, media keys, wiremix mixer (Mod+Ctrl+A) |
-| `bluetooth.nix` | Bluetooth with bluetui (Mod+Ctrl+B) |
-| `claude-code.nix` | Claude Code with MCP, LSP, status line and a Nix lint hook |
-| `claude-sudo.nix` | Time-limited passwordless sudo for Claude after a polkit prompt |
-| `clipboard.nix` | Clipboard history with cliphist (Mod+Ctrl+Y) |
-| `disk.nix` | Disk layout: EFI + LUKS-encrypted ext4, swap file |
-| `dropbox.nix` | Dropbox mounted at `~/Dropbox` with rclone (token from `secrets/dropbox.yaml`) |
-| `fonts.nix` | System fonts |
-| `hardware-dev.nix` | USB-serial and Android device access, Arduino/ESP tools |
-| `locale.nix` | Time zone, language, formats, keyboard layout |
-| `lockscreen.nix` | swaylock and swayidle (Super+Alt+L) |
-| `niri.nix` | niri system side and boot-to-desktop |
-| `nix.nix` | Nix settings and nh |
-| `power.nix` | Power profiles, lid behaviour, battery thresholds |
-| `printing.nix` | Printing and scanning |
-| `rdp-work.nix` | Remote desktop to the work laptop over ethernet |
-| `secrets.nix` | sops-nix key and the `sops` wrapper |
-| `virtualisation.nix` | libvirt/QEMU and virt-manager |
-| `wifi.nix` | Known WiFi networks (from `secrets/wifi.env`) |
-
-### Home modules (`modules/home/`)
-
-| Module | What it does |
-|---|---|
-| `appearance.nix` | GTK theme, icons, cursor |
-| `browser.nix` | Chromium with four separate profiles |
-| `desktop-shell.nix` | waybar, notifications, on-screen display, polkit agent |
-| `editor.nix` | Neovim (nixvim) |
-| `extra-apps.nix` | LibreOffice and mpv |
-| `git.nix` | Git, GitHub CLI, lazygit |
-| `launcher.nix` | fuzzel (Mod+Space) |
-| `niri/` | niri keybindings, monitors and behaviour |
-| `shell.nix` | fish and command-line tools, btop (Mod+Ctrl+T) |
-| `terminal.nix` | foot (Mod+T) |
-
 ## Installation
+
+The install USB stick is a Ventoy stick that holds:
+
+- on the Ventoy data partition: a NixOS live ISO and `install/usb-unlock.sh`
+- on an extra LUKS-encrypted partition: `install/usb-install.sh` and the sops age key at `Privat/age-key.txt`
+
+Boot the live ISO, connect to the internet (the installer clones this repo from
+GitHub) and run:
 
 ```bash
 sudo mount --mkdir /dev/mapper/VentoyPart /usb && sh /usb/usb-unlock.sh
 ```
+
+It asks for the stick's LUKS password, then **erases the internal disk** set in
+`modules/nixos/disk.nix`, installs NixOS and offers to reboot.
