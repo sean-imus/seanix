@@ -6,7 +6,7 @@
 }:
 let
   hideDesktopEntries = import ../lib/hide-desktop-entries.nix { inherit lib pkgs; };
-  inherit (import ../lib/niri-binds.nix) floatingTerminal;
+  floatingTerminal = import ../lib/floating-terminal.nix;
 
   bg0 = "#2d353b";
   bg1 = "#343f44";

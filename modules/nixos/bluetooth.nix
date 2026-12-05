@@ -1,6 +1,6 @@
 { pkgs, ... }:
 let
-  inherit (import ../lib/niri-binds.nix) floatingTerminal;
+  floatingTerminal = import ../lib/floating-terminal.nix;
 in
 {
   hardware.bluetooth.enable = true;

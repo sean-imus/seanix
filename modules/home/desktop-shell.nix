@@ -41,7 +41,7 @@ in
         format-source = "MIC {volume}%";
         format-source-muted = "MIC muted";
         on-click = "swayosd-client --input-volume mute-toggle";
-        on-scroll-up = "swayosd-client --input-volume +5";
+        on-scroll-up = "swayosd-client --input-volume +5 --max-volume 100";
         on-scroll-down = "swayosd-client --input-volume -5";
         tooltip = false;
       };
@@ -49,7 +49,7 @@ in
         format = "VOL {volume}%";
         format-muted = "VOL muted";
         on-click = "swayosd-client --output-volume mute-toggle";
-        on-scroll-up = "swayosd-client --output-volume +5";
+        on-scroll-up = "swayosd-client --output-volume +5 --max-volume 100";
         on-scroll-down = "swayosd-client --output-volume -5";
         tooltip = false;
       };

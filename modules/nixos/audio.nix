@@ -1,6 +1,16 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 let
-  inherit (import ../lib/niri-binds.nix) locked floatingTerminal;
+  floatingTerminal = import ../lib/floating-terminal.nix;
+
+  mediaKeys = {
+    XF86AudioRaiseVolume = "swayosd-client --output-volume +5 --max-volume 100";
+    XF86AudioLowerVolume = "swayosd-client --output-volume -5";
+    XF86AudioMute = "swayosd-client --output-volume mute-toggle";
+    XF86AudioMicMute = "swayosd-client --input-volume mute-toggle";
+    XF86AudioPlay = "playerctl play-pause";
+    XF86AudioPrev = "playerctl previous";
+    XF86AudioNext = "playerctl next";
+  };
 in
 {
   services.pipewire = {
@@ -11,29 +21,16 @@ in
 
   security.rtkit.enable = true;
 
-  environment.systemPackages = [
-    pkgs.playerctl
-    pkgs.wiremix
-  ];
+  environment.systemPackages = [ pkgs.wiremix ];
 
   home-manager.sharedModules = [
     {
       services.playerctld.enable = true;
 
-      wayland.windowManager.niri.settings = {
-        binds = {
-          "XF86AudioRaiseVolume" = locked {
-            spawn-sh = "swayosd-client --output-volume +10 --max-volume 100";
-          };
-          "XF86AudioLowerVolume" = locked { spawn-sh = "swayosd-client --output-volume -10"; };
-          "XF86AudioMute" = locked { spawn-sh = "swayosd-client --output-volume mute-toggle"; };
-          "XF86AudioMicMute" = locked { spawn-sh = "swayosd-client --input-volume mute-toggle"; };
-          "XF86AudioPlay" = locked { spawn-sh = "playerctl play-pause"; };
-          "XF86AudioStop" = locked { spawn-sh = "playerctl stop"; };
-          "XF86AudioPrev" = locked { spawn-sh = "playerctl previous"; };
-          "XF86AudioNext" = locked { spawn-sh = "playerctl next"; };
-        };
-      };
+      wayland.windowManager.niri.settings.binds = lib.mapAttrs (_: spawn-sh: {
+        _props.allow-when-locked = true;
+        inherit spawn-sh;
+      }) mediaKeys;
     }
 
     {

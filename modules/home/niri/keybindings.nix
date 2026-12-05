@@ -1,7 +1,5 @@
 { lib, ... }:
 let
-  inherit (import ../../lib/niri-binds.nix) locked;
-
   workspaceBinds = lib.mergeAttrsList (
     map (n: {
       "Mod+${toString n}".focus-workspace = n;
@@ -17,8 +15,14 @@ in
     };
 
     binds = workspaceBinds // {
-      "XF86MonBrightnessUp" = locked { spawn-sh = "swayosd-client --brightness +10"; };
-      "XF86MonBrightnessDown" = locked { spawn-sh = "swayosd-client --brightness -10"; };
+      "XF86MonBrightnessUp" = {
+        _props.allow-when-locked = true;
+        spawn-sh = "swayosd-client --brightness +10";
+      };
+      "XF86MonBrightnessDown" = {
+        _props.allow-when-locked = true;
+        spawn-sh = "swayosd-client --brightness -10";
+      };
 
       "Mod+O" = {
         _props.repeat = false;
