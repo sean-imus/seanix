@@ -9,7 +9,7 @@ settings, colours, keybindings and window rules. Each file starts with a comment
 saying what it does.
 
 - `flake.nix` — inputs and the `notebook` system
-- `modules/notebook.nix` — the host: hardware, boot, and the list of system modules
+- `modules/notebook.nix` — the host: identity, hardware, and the list of system modules
 - `modules/sean.nix` — the user account and the list of home modules
 - `modules/nixos/` — features that need system-level settings; their per-user
   parts sit in the same file under `home-manager.sharedModules`
