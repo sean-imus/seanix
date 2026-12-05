@@ -1,6 +1,8 @@
 # fish shell and its tools: starship prompt, fzf, zoxide (replaces cd), eza,
-# carapace completions, btop (floating on Mod+Ctrl+T), fastfetch and tldr.
+# carapace completions, btop (floating on Mod+Ctrl+T), fastfetch, tldr and
+# comma (`, <program>` runs a program without installing it).
 {
+  inputs,
   lib,
   pkgs,
   ...
@@ -21,6 +23,8 @@ let
   purple = "#d699b6";
 in
 {
+  imports = [ inputs.nix-index-database.homeModules.default ];
+
   manual.manpages.enable = false;
 
   programs = {
@@ -111,6 +115,10 @@ in
     };
 
     fastfetch.enable = true;
+
+    # comma, using the prebuilt nix-index database instead of building it locally
+    nix-index-database.comma.enable = true;
+    nix-index.enableFishIntegration = false;
 
     tealdeer = {
       enable = true;

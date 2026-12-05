@@ -28,6 +28,8 @@
     networkmanager.enable = true;
     modemmanager.enable = false;
   };
+  # Lets sean change networks without sudo
+  users.users.sean.extraGroups = [ "networkmanager" ];
 
   # Firmware updates for devices that support it (fwupdmgr)
   services.fwupd.enable = true;

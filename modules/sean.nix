@@ -11,10 +11,7 @@
   users.users.sean = {
     isNormalUser = true;
     hashedPasswordFile = config.sops.secrets.sean-password.path;
-    extraGroups = [
-      "wheel"
-      "networkmanager"
-    ];
+    extraGroups = [ "wheel" ];
     shell = pkgs.fish;
   };
 
@@ -44,7 +41,6 @@
 
   home-manager.users.sean = {
     imports = [
-      inputs.nix-index-database.homeModules.default
       ./home/appearance.nix
       ./home/browser.nix
       ./home/desktop-shell.nix
@@ -56,9 +52,6 @@
       ./home/shell.nix
       ./home/terminal.nix
     ];
-
-    programs.nix-index.enableFishIntegration = false;
-    programs.nix-index-database.comma.enable = true;
 
     home.stateVersion = "26.11";
   };
