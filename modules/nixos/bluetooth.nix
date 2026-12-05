@@ -1,32 +1,15 @@
 # Bluetooth, managed with bluetui on Mod+Ctrl+B.
 { pkgs, ... }:
+let
+  inherit (import ../lib/niri-binds.nix) floatingTerminal;
+in
 {
   hardware.bluetooth.enable = true;
 
   environment.systemPackages = [ pkgs.bluetui ];
 
+  # Pairing and connecting in a floating terminal
   home-manager.sharedModules = [
-    {
-      wayland.windowManager.niri.settings = {
-        # Pairing and connecting in a floating terminal
-        binds."Mod+Ctrl+B".spawn = [
-          "foot"
-          "--app-id"
-          "bluetui"
-          "bluetui"
-        ];
-
-        _children = [
-          {
-            window-rule._children = [
-              {
-                match._props.app-id = "^bluetui$";
-                open-floating = true;
-              }
-            ];
-          }
-        ];
-      };
-    }
+    { wayland.windowManager.niri.settings = floatingTerminal "Mod+Ctrl+B" "bluetui" [ "bluetui" ]; }
   ];
 }

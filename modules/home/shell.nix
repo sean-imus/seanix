@@ -1,5 +1,5 @@
 # fish shell and its tools: starship prompt, fzf, zoxide (replaces cd), eza,
-# carapace completions, btop, fastfetch and tldr.
+# carapace completions, btop (floating on Mod+Ctrl+T), fastfetch and tldr.
 {
   lib,
   pkgs,
@@ -7,6 +7,7 @@
 }:
 let
   hideDesktopEntries = import ../lib/hide-desktop-entries.nix { inherit lib pkgs; };
+  inherit (import ../lib/niri-binds.nix) floatingTerminal;
 
   # Everforest Dark
   bg0 = "#2d353b";
@@ -130,4 +131,6 @@ in
   };
 
   xdg.dataFile = hideDesktopEntries pkgs.btop [ "btop" ];
+
+  wayland.windowManager.niri.settings = floatingTerminal "Mod+Ctrl+T" "btop" [ "btop" ];
 }

@@ -1,9 +1,9 @@
 # General window manager keys: focus, move, workspaces, monitors, layout and
 # app launchers. Keys that belong to a feature live in its module: audio,
-# bluetooth, clipboard, lockscreen, desktop-shell.
+# bluetooth, clipboard, lockscreen, desktop-shell, shell (btop).
 { lib, ... }:
 let
-  locked = bind: { _props.allow-when-locked = true; } // bind;
+  inherit (import ../../lib/niri-binds.nix) locked;
 
   workspaceBinds = lib.mergeAttrsList (
     map (n: {
@@ -91,12 +91,6 @@ in
       "Mod+Space".spawn = "fuzzel";
       "Mod+T".spawn = "foot";
       "Mod+B".spawn = "chromium-privat";
-      "Mod+Ctrl+T".spawn = [
-        "foot"
-        "--app-id"
-        "btop"
-        "btop"
-      ];
     };
   };
 }

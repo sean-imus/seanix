@@ -43,6 +43,7 @@
   home-manager.users.sean = {
     imports = [
       inputs.nix-index-database.homeModules.default
+      ./home/appearance.nix
       ./home/browser.nix
       ./home/desktop-shell.nix
       ./home/editor.nix
@@ -52,7 +53,6 @@
       ./home/niri
       ./home/shell.nix
       ./home/terminal.nix
-      ./home/appearance.nix
     ];
 
     programs.nix-index.enableFishIntegration = false;

@@ -11,7 +11,7 @@
 let
   hideDesktopEntries = import ../lib/hide-desktop-entries.nix { inherit lib pkgs; };
 
-  flake = ''(builtins.getFlake "${osConfig.programs.nh.flake}").nixosConfigurations.notebook'';
+  flake = ''(builtins.getFlake "${osConfig.programs.nh.flake}").nixosConfigurations.${osConfig.networking.hostName}'';
   mkKey = key: action: desc: {
     inherit key action;
     options = { inherit desc; };
@@ -91,13 +91,6 @@ in
         ];
       };
       lualine.enable = true;
-      noice = {
-        enable = true;
-        settings.lsp.override = {
-          "vim.lsp.util.convert_input_to_markdown_lines" = true;
-          "vim.lsp.util.stylize_markdown" = true;
-        };
-      };
 
       lsp = {
         enable = true;
@@ -126,11 +119,6 @@ in
 
       which-key.enable = true;
 
-      todo-comments = {
-        enable = true;
-        keymaps.todoTelescope.key = "<leader>ft";
-      };
-
       telescope = {
         enable = true;
         keymaps = {
@@ -138,22 +126,6 @@ in
           "<leader>fd" = "diagnostics";
         };
       };
-
-      indent-blankline.enable = true;
-      flash.enable = true;
-      grug-far.enable = true;
-      mini-surround = {
-        enable = true;
-        settings.mappings = {
-          add = "gsa";
-          delete = "gsd";
-          find = "gsf";
-          find_left = "gsF";
-          highlight = "gsh";
-          replace = "gsr";
-        };
-      };
-      render-markdown.enable = true;
 
       conform-nvim = {
         enable = true;
@@ -184,14 +156,6 @@ in
           };
         };
       };
-
-      toggleterm = {
-        enable = true;
-        settings = {
-          direction = "float";
-          float_opts.border = "curved";
-        };
-      };
     };
 
     colorschemes.everforest.enable = true;
@@ -202,37 +166,12 @@ in
       (mkKey "<leader>h" "<cmd>nohlsearch<CR>" "Clear search highlights")
       (mkKey "<leader>q" "<cmd>q<CR>" "Close window")
       (mkKey "<leader>w" "<cmd>w<CR>" "Save file")
-      (mkKey "s" "<cmd>lua require('flash').jump()<CR>" "Flash jump")
       (mkKey "gK" "<cmd>lua vim.lsp.buf.signature_help()<CR>" "Show function signature")
       (mkKey "<leader>d" "<cmd>lua vim.diagnostic.open_float()<CR>"
         "Show diagnostic details under cursor"
       )
-      (mkKey "<leader>r" "<cmd>RunFile<CR>" "Run current file (per filetype)")
-      (mkKey "<leader>sr" "<cmd>GrugFar<CR>" "Search and replace (project)")
-      (mkKey "<leader>tt" "<cmd>ToggleTerm<CR>" "Toggle terminal")
     ];
-
-    userCommands.RunFile = {
-      desc = "Run current file in a split terminal, per filetype";
-      command.__raw = ''
-        function()
-          local runners = {
-            python = "python3 %",
-            bash = "bash %",
-            sh = "bash %",
-            fish = "fish %",
-          }
-          local cmd = runners[vim.bo.filetype]
-          if not cmd then
-            vim.notify("No runner mapped for filetype: " .. vim.bo.filetype, vim.log.levels.WARN)
-            return
-          end
-          vim.cmd.write()
-          vim.cmd("belowright 15split | term " .. cmd)
-          vim.cmd.startinsert()
-        end
-      '';
-    };
   };
+
   xdg.dataFile = hideDesktopEntries config.programs.nixvim.build.packageUnchecked [ "nvim" ];
 }

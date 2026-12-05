@@ -1,4 +1,4 @@
-# niri behaviour: animations, layout, input devices, window rules, wallpaper.
+# niri behaviour: layout, input devices and wallpaper.
 { pkgs, ... }:
 let
   # Everforest Dark
@@ -16,27 +16,6 @@ let
 in
 {
   wayland.windowManager.niri.settings = {
-    animations = {
-      overview-open-close.spring._props = {
-        damping-ratio = 0.85;
-        stiffness = 700;
-        epsilon = 0.0001;
-      };
-      window-close = {
-        duration-ms = 200;
-        curve = "ease-out-quad";
-      };
-      window-open = {
-        duration-ms = 250;
-        curve = "ease-out-expo";
-      };
-      workspace-switch.spring._props = {
-        damping-ratio = 0.9;
-        stiffness = 700;
-        epsilon = 0.0001;
-      };
-    };
-
     _children = [
       (spawnAtStartup [
         "${pkgs.swaybg}/bin/swaybg"
@@ -45,26 +24,6 @@ in
         "-m"
         "fill"
       ])
-      {
-        window-rule._children = [
-          {
-            clip-to-geometry = true;
-            geometry-corner-radius = 8;
-            opacity = 0.95;
-            background-effect.blur = true;
-          }
-        ];
-      }
-      {
-        window-rule._children = [
-          {
-            match._props = {
-              app-id = "^btop$";
-            };
-            open-floating = true;
-          }
-        ];
-      }
     ];
 
     input = {
@@ -94,16 +53,6 @@ in
         width = 2;
         active-color = green;
         inactive-color = "#00000000";
-      };
-      shadow = {
-        on = { };
-        softness = 40;
-        spread = 5;
-        offset._props = {
-          x = 0;
-          y = 5;
-        };
-        color = "#00000064";
       };
     };
 

@@ -1,7 +1,7 @@
 # Sound: PipeWire, media keys and the wiremix mixer on Mod+Ctrl+A.
 { pkgs, ... }:
 let
-  locked = bind: { _props.allow-when-locked = true; } // bind;
+  inherit (import ../lib/niri-binds.nix) locked floatingTerminal;
 in
 {
   services.pipewire = {
@@ -36,29 +36,17 @@ in
           "XF86AudioStop" = locked { spawn-sh = "playerctl stop"; };
           "XF86AudioPrev" = locked { spawn-sh = "playerctl previous"; };
           "XF86AudioNext" = locked { spawn-sh = "playerctl next"; };
-
-          # Mixer in a floating terminal
-          "Mod+Ctrl+A".spawn = [
-            "foot"
-            "--app-id"
-            "wiremix"
-            "wiremix"
-            "-v"
-            "playback"
-          ];
         };
-
-        _children = [
-          {
-            window-rule._children = [
-              {
-                match._props.app-id = "^wiremix$";
-                open-floating = true;
-              }
-            ];
-          }
-        ];
       };
+    }
+
+    # Mixer in a floating terminal
+    {
+      wayland.windowManager.niri.settings = floatingTerminal "Mod+Ctrl+A" "wiremix" [
+        "wiremix"
+        "-v"
+        "playback"
+      ];
     }
   ];
 }

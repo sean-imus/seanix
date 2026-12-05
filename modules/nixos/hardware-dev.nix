@@ -3,35 +3,19 @@
 { pkgs, lib, ... }:
 let
   serialRule =
-    {
-      vendor,
-      product,
-    }:
+    vendor: product:
     ''SUBSYSTEM=="tty", ATTRS{idVendor}=="${vendor}", ATTRS{idProduct}=="${product}", TAG+="uaccess", GROUP="dialout", MODE="0660"'';
 in
 {
   users.users.sean.extraGroups = [ "dialout" ];
 
-  services.udev.extraRules = ''
-    SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ENV{ID_USB_INTERFACES}=="*:ff420?:*", TAG+="uaccess", MODE="0660"
-  ''
-  + lib.concatMapStringsSep "\n" serialRule [
-    {
-      vendor = "10c4";
-      product = "ea60";
-    }
-    {
-      vendor = "1a86";
-      product = "7523";
-    }
-    {
-      vendor = "0403";
-      product = "6001";
-    }
-    {
-      vendor = "303a";
-      product = "1001";
-    }
+  services.udev.extraRules = lib.concatStringsSep "\n" [
+    # Any Android device exposing an adb/fastboot interface
+    ''SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ENV{ID_USB_INTERFACES}=="*:ff420?:*", TAG+="uaccess", MODE="0660"''
+    (serialRule "10c4" "ea60") # Silicon Labs CP210x
+    (serialRule "1a86" "7523") # WCH CH340
+    (serialRule "0403" "6001") # FTDI FT232R
+    (serialRule "303a" "1001") # Espressif built-in USB (ESP32-S3/C3)
   ];
 
   # Lets `arduino-cli core install esp32:esp32` work without editing

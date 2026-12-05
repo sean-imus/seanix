@@ -55,7 +55,7 @@ saying what it does.
 | `git.nix` | Git, GitHub CLI, lazygit |
 | `launcher.nix` | fuzzel (Mod+Space) |
 | `niri/` | niri keybindings, monitors and behaviour |
-| `shell.nix` | fish and command-line tools |
+| `shell.nix` | fish and command-line tools, btop (Mod+Ctrl+T) |
 | `terminal.nix` | foot (Mod+T) |
 
 ## Installation
