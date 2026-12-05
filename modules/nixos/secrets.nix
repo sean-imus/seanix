@@ -1,7 +1,14 @@
 # sops-nix: where the age key lives, and a sops wrapper that reads the
 # root-only key via sudo. The secrets themselves are declared where they are used.
-{ config, pkgs, ... }:
 {
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
+{
+  imports = [ inputs.sops-nix.nixosModules.sops ];
+
   sops.age.keyFile = "/var/lib/sops-nix/key.txt";
 
   home-manager.sharedModules = [

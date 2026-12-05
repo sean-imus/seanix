@@ -6,6 +6,8 @@
   ...
 }:
 {
+  imports = [ inputs.home-manager.nixosModules.home-manager ];
+
   users.users.sean = {
     isNormalUser = true;
     hashedPasswordFile = config.sops.secrets.sean-password.path;

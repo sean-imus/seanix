@@ -31,6 +31,8 @@
     modemmanager.enable = false;
   };
 
+  nixpkgs.hostPlatform = "x86_64-linux";
+
   hardware = {
     enableRedistributableFirmware = true;
     cpu.intel.updateMicrocode = true;

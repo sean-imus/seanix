@@ -1,6 +1,9 @@
 # Disk layout (applied by disko on install): EFI partition plus an encrypted
 # (LUKS) ext4 root. The swap file is large enough to hibernate.
+{ inputs, ... }:
 {
+  imports = [ inputs.disko.nixosModules.disko ];
+
   disko.devices = {
     disk.main = {
       type = "disk";
