@@ -1,4 +1,3 @@
-# The user sean: account, login shell, and the home-manager modules under home/.
 {
   config,
   inputs,
@@ -15,14 +14,12 @@
     shell = pkgs.fish;
   };
 
-  # Password hash, decrypted before users are created
   sops.secrets.sean-password = {
     sopsFile = ../secrets/sean-password;
     format = "binary";
     neededForUsers = true;
   };
 
-  # Users and passwords come only from this config
   users.mutableUsers = false;
 
   programs.fish = {

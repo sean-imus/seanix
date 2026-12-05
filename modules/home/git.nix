@@ -1,6 +1,4 @@
-# Git identity, the GitHub CLI and lazygit.
 let
-  # Everforest Dark
   bg1 = "#343f44";
   grey0 = "#7a8478";
   grey2 = "#9da9a0";

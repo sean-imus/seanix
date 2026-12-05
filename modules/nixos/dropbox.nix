@@ -1,5 +1,3 @@
-# Dropbox mounted at ~/Dropbox with rclone. Files download when opened and are
-# kept in a size-limited cache. The OAuth token comes from secrets/dropbox.yaml.
 { config, ... }:
 {
   sops.secrets.dropbox-token = {

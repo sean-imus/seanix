@@ -1,6 +1,3 @@
-# fish shell and its tools: starship prompt, fzf, zoxide (replaces cd), eza,
-# carapace completions, btop (floating on Mod+Ctrl+T), fastfetch, tldr and
-# comma (`, <program>` runs a program without installing it).
 {
   inputs,
   lib,
@@ -11,7 +8,6 @@ let
   hideDesktopEntries = import ../lib/hide-desktop-entries.nix { inherit lib pkgs; };
   inherit (import ../lib/niri-binds.nix) floatingTerminal;
 
-  # Everforest Dark
   bg0 = "#2d353b";
   bg1 = "#343f44";
   grey0 = "#7a8478";
@@ -116,7 +112,6 @@ in
 
     fastfetch.enable = true;
 
-    # comma, using the prebuilt nix-index database instead of building it locally
     nix-index-database.comma.enable = true;
     nix-index.enableFishIntegration = false;
 

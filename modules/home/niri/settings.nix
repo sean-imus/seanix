@@ -1,7 +1,5 @@
-# niri behaviour: layout, input devices and wallpaper.
 { pkgs, ... }:
 let
-  # Everforest Dark
   green = "#a7c080";
 
   presets._children = map (proportion: { inherit proportion; }) [

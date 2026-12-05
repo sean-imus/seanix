@@ -1,6 +1,3 @@
-# General window manager keys: focus, move, workspaces, monitors, layout and
-# app launchers. Keys that belong to a feature live in its module: audio,
-# bluetooth, clipboard, lockscreen, desktop-shell, shell (btop).
 { lib, ... }:
 let
   inherit (import ../../lib/niri-binds.nix) locked;

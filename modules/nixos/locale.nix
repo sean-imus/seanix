@@ -1,8 +1,6 @@
-# Time zone, language, regional formats and keyboard layout.
 {
   time.timeZone = "Europe/Berlin";
 
-  # English system language, German formats for dates, numbers, units and money
   i18n = {
     defaultLocale = "en_US.UTF-8";
     extraLocaleSettings = {
@@ -18,7 +16,6 @@
     };
   };
 
-  # German keyboard on the console and in niri, Caps Lock acts as Escape
   console.keyMap = "de-latin1";
   services.xserver.xkb = {
     layout = "de";

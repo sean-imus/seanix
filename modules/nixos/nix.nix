@@ -1,4 +1,3 @@
-# Nix itself: flakes, no channels, and nh for rebuilding and cleanup.
 {
   nix = {
     channel.enable = false;
@@ -12,7 +11,6 @@
     };
   };
 
-  # nh wraps nixos-rebuild (nh os switch) and cleans old generations weekly
   programs.nh = {
     enable = true;
     flake = "/home/sean/seanix";

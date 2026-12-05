@@ -1,4 +1,3 @@
-# Sound: PipeWire, media keys and the wiremix mixer on Mod+Ctrl+A.
 { pkgs, ... }:
 let
   inherit (import ../lib/niri-binds.nix) locked floatingTerminal;
@@ -10,7 +9,6 @@ in
     alsa.enable = true;
   };
 
-  # Lets PipeWire request realtime scheduling to avoid audio dropouts
   security.rtkit.enable = true;
 
   environment.systemPackages = [
@@ -20,11 +18,9 @@ in
 
   home-manager.sharedModules = [
     {
-      # Tracks the most recently active player, so playerctl controls that one
       services.playerctld.enable = true;
 
       wayland.windowManager.niri.settings = {
-        # Volume keys go through swayosd (desktop-shell.nix) to show an on-screen bar
         binds = {
           "XF86AudioRaiseVolume" = locked {
             spawn-sh = "swayosd-client --output-volume +10 --max-volume 100";
@@ -40,7 +36,6 @@ in
       };
     }
 
-    # Mixer in a floating terminal
     {
       wayland.windowManager.niri.settings = floatingTerminal "Mod+Ctrl+A" "wiremix" [
         "wiremix"

@@ -1,8 +1,5 @@
-# Power management: power profiles, lid behaviour, low-battery hibernate.
-# Idle locking is in lockscreen.nix.
 {
   services = {
-    # Performance/balanced/power-saver profiles, shown and switched in waybar
     power-profiles-daemon.enable = true;
     thermald.enable = true;
 
@@ -22,6 +19,5 @@
     };
   };
 
-  # suspend-then-hibernate: hibernate after two hours of suspend
   systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
 }

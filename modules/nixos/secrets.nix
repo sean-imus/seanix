@@ -1,5 +1,3 @@
-# sops-nix: where the age key lives, and a sops wrapper that reads the
-# root-only key via sudo. The secrets themselves are declared where they are used.
 {
   config,
   inputs,

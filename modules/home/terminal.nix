@@ -1,4 +1,3 @@
-# foot terminal, opened with Mod+T (niri/keybindings.nix).
 {
   lib,
   pkgs,
@@ -7,7 +6,6 @@
 let
   hideDesktopEntries = import ../lib/hide-desktop-entries.nix { inherit lib pkgs; };
 
-  # Everforest Dark without '#', the format foot expects
   bg0 = "2d353b";
   bg4 = "4f585e";
   fg = "d3c6aa";
@@ -28,7 +26,6 @@ in
       };
       scrollback.lines = 10000;
       cursor.style = "beam";
-      # Everforest uses the same palette for the regular and bright ANSI colours
       colors-dark = {
         foreground = fg;
         background = bg0;

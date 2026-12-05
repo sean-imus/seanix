@@ -1,5 +1,3 @@
-# Screen locking: swaylock, locked after 5 minutes idle and before sleep,
-# monitors off after 10 minutes. Super+Alt+L locks manually.
 {
   config,
   lib,
@@ -7,7 +5,6 @@
   ...
 }:
 let
-  # Everforest Dark without '#', the format swaylock expects
   bg0 = "2d353b";
   bg1 = "343f44";
   fg = "d3c6aa";

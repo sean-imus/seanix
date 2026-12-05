@@ -1,6 +1,3 @@
-# The notebook host: what this machine is, its hardware, and the list of
-# everything it runs. Each feature lives in its own module under nixos/;
-# the user is in sean.nix.
 { pkgs, ... }:
 {
   imports = [
@@ -31,7 +28,6 @@
   networking.hostName = "notebook";
   nixpkgs.hostPlatform = "x86_64-linux";
 
-  # Intel CPU and GPU
   hardware = {
     enableRedistributableFirmware = true;
     cpu.intel.updateMicrocode = true;
