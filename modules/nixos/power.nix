@@ -20,4 +20,11 @@
   };
 
   systemd.sleep.settings.Sleep.HibernateDelaySec = "2h";
+
+  swapDevices = [
+    {
+      device = "/swapfile";
+      size = 24 * 1024;
+    }
+  ];
 }
