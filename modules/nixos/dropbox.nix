@@ -17,6 +17,7 @@
             enable = true;
             mountPoint = "/home/sean/Dropbox";
             options = {
+              dir-cache-time = "1000h";
               vfs-cache-max-size = "50G";
               vfs-cache-max-age = "720h";
             };
