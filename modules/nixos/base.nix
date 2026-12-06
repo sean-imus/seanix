@@ -10,8 +10,9 @@
       timeout = 0;
     };
 
-    supportedFilesystems = [ "ntfs" ];
     tmp.cleanOnBoot = true;
+    supportedFilesystems = [ "ntfs" ];
+    bcache.enable = false;
 
     kernel.sysctl = {
       "vm.page-cluster" = 0;
@@ -27,11 +28,14 @@
   };
   users.users.sean.extraGroups = [ "networkmanager" ];
 
-  services.fwupd.enable = true;
+  services = {
+    fwupd.enable = true;
+    speechd.enable = false;
+    gnome.gnome-keyring.enable = false;
+  };
 
   environment.defaultPackages = [ ];
   programs.nano.enable = false;
-  services.speechd.enable = false;
   documentation = {
     doc.enable = false;
     info.enable = false;
