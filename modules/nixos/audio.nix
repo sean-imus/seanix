@@ -1,7 +1,5 @@
 { lib, pkgs, ... }:
 let
-  floatingTerminal = import ../lib/floating-terminal.nix;
-
   mediaKeys = {
     XF86AudioRaiseVolume = "swayosd-client --output-volume +5 --max-volume 100";
     XF86AudioLowerVolume = "swayosd-client --output-volume -5";
@@ -27,18 +25,19 @@ in
     {
       services.playerctld.enable = true;
 
-      wayland.windowManager.niri.settings.binds = lib.mapAttrs (_: spawn-sh: {
-        _props.allow-when-locked = true;
-        inherit spawn-sh;
-      }) mediaKeys;
-    }
-
-    {
-      wayland.windowManager.niri.settings = floatingTerminal "Mod+Ctrl+A" "wiremix" [
-        "wiremix"
-        "-v"
-        "playback"
-      ];
+      wayland.windowManager.niri.settings.binds =
+        lib.mapAttrs (_: spawn-sh: {
+          _props.allow-when-locked = true;
+          inherit spawn-sh;
+        }) mediaKeys
+        // {
+          "Mod+Ctrl+A".spawn = [
+            "foot"
+            "wiremix"
+            "-v"
+            "playback"
+          ];
+        };
     }
   ];
 }
