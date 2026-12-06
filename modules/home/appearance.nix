@@ -12,9 +12,12 @@
     };
     font = {
       name = "JetBrainsMono Nerd Font";
+      package = pkgs.nerd-fonts.jetbrains-mono;
       size = 10;
     };
   };
+
+  fonts.fontconfig.defaultFonts.monospace = [ "JetBrainsMono Nerd Font" ];
 
   home.pointerCursor = {
     enable = true;
