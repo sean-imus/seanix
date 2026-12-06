@@ -5,7 +5,6 @@
     ./nixos/base.nix
     ./nixos/bluetooth.nix
     ./nixos/claude-code.nix
-    ./nixos/claude-sudo.nix
     ./nixos/clipboard.nix
     ./nixos/disk.nix
     ./nixos/dropbox.nix
