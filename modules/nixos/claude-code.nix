@@ -21,7 +21,6 @@ let
     script "claude-nix-hook"
       [
         pkgs.jq
-        pkgs.nixfmt
         pkgs.deadnix
         pkgs.statix
       ]
@@ -32,7 +31,6 @@ let
           *) exit 0 ;;
         esac
         [ -f "$file" ] || exit 0
-        nixfmt "$file" >/dev/null 2>&1 || exit 0
         report=$(
           deadnix -o json "$file" | jq -r '.file as $f | .results[] | "\($f):\(.line):\(.column): deadnix: \(.message)"'
           statix check -o errfmt "$file" || true
@@ -135,7 +133,7 @@ let
     <policyconfig>
       <action id="org.seanix.claude-sudo">
         <description>Grant Claude Code temporary passwordless sudo</description>
-        <message>Claude Code möchte befristet sudo ohne Passwort nutzen (Standard: 1 Stunde)</message>
+        <message>Claude Code wants temporary passwordless sudo (default: 1 hour)</message>
         <defaults>
           <allow_any>no</allow_any>
           <allow_inactive>no</allow_inactive>
@@ -165,14 +163,8 @@ in
     {
       home.shellAliases.c = "claude";
 
-      programs.mcp = {
-        enable = true;
-        servers.nixos.command = lib.getExe pkgs.mcp-nixos;
-      };
-
       programs.claude-code = {
         enable = true;
-        enableMcpIntegration = true;
         mutableSettings = true;
 
         settings = {
@@ -189,6 +181,8 @@ in
             }
           ];
         };
+
+        mcpServers.nixos.command = lib.getExe pkgs.mcp-nixos;
 
         lspServers.nix = {
           command = lib.getExe pkgs.nixd;
