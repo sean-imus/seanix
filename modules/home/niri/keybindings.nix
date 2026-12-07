@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 let
   workspaceBinds = lib.mergeAttrsList (
     map (n: {
@@ -17,11 +17,20 @@ in
     binds = workspaceBinds // {
       "XF86MonBrightnessUp" = {
         _props.allow-when-locked = true;
-        spawn-sh = "swayosd-client --brightness +10";
+        spawn = [
+          (lib.getExe pkgs.brightnessctl)
+          "set"
+          "10%+"
+        ];
       };
       "XF86MonBrightnessDown" = {
         _props.allow-when-locked = true;
-        spawn-sh = "swayosd-client --brightness -10";
+        spawn = [
+          (lib.getExe pkgs.brightnessctl)
+          "-n"
+          "set"
+          "10%-"
+        ];
       };
 
       "Mod+O" = {

@@ -1,10 +1,10 @@
 { lib, pkgs, ... }:
 let
   mediaKeys = {
-    XF86AudioRaiseVolume = "swayosd-client --output-volume +5 --max-volume 100";
-    XF86AudioLowerVolume = "swayosd-client --output-volume -5";
-    XF86AudioMute = "swayosd-client --output-volume mute-toggle";
-    XF86AudioMicMute = "swayosd-client --input-volume mute-toggle";
+    XF86AudioRaiseVolume = "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+";
+    XF86AudioLowerVolume = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
+    XF86AudioMute = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+    XF86AudioMicMute = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
     XF86AudioPlay = "playerctl play-pause";
     XF86AudioPrev = "playerctl previous";
     XF86AudioNext = "playerctl next";

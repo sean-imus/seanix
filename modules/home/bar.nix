@@ -1,9 +1,12 @@
+{ lib, pkgs, ... }:
 let
   grey0 = "#7a8478";
   fg = "#d3c6aa";
   red = "#e67e80";
   yellow = "#dbbc7f";
   green = "#a7c080";
+
+  brightnessctl = lib.getExe pkgs.brightnessctl;
 in
 {
   programs.waybar = {
@@ -17,6 +20,7 @@ in
       modules-left = [ "clock" ];
       modules-right = [
         "power-profiles-daemon"
+        "backlight"
         "pulseaudio#source"
         "pulseaudio"
         "battery"
@@ -34,21 +38,26 @@ in
         };
         tooltip = false;
       };
+      backlight = {
+        format = "BRI {percent}%";
+        on-scroll-up = "${brightnessctl} set 10%+";
+        on-scroll-down = "${brightnessctl} -n set 10%-";
+        tooltip = false;
+      };
       "pulseaudio#source" = {
         format = "{format_source}";
         format-source = "MIC {volume}%";
         format-source-muted = "MIC muted";
-        on-click = "swayosd-client --input-volume mute-toggle";
-        on-scroll-up = "swayosd-client --input-volume +5 --max-volume 100";
-        on-scroll-down = "swayosd-client --input-volume -5";
+        target = "source";
+        scroll-step = 5;
+        on-click = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
         tooltip = false;
       };
       pulseaudio = {
         format = "VOL {volume}%";
         format-muted = "VOL muted";
-        on-click = "swayosd-client --output-volume mute-toggle";
-        on-scroll-up = "swayosd-client --output-volume +5 --max-volume 100";
-        on-scroll-down = "swayosd-client --output-volume -5";
+        scroll-step = 5;
+        on-click = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
         tooltip = false;
       };
       battery = {
@@ -59,7 +68,7 @@ in
     };
     style = ''
       * {
-        font-family: "JetBrainsMono Nerd Font";
+        font-family: monospace;
         font-size: 11px;
         min-height: 0;
         padding: 0;
@@ -76,15 +85,9 @@ in
       #power-profiles-daemon.performance { color: ${red}; }
       #power-profiles-daemon.balanced { color: ${yellow}; }
       #power-profiles-daemon.power-saver { color: ${green}; }
-      #pulseaudio.muted, #pulseaudio.source-muted { color: ${grey0}; }
+      #pulseaudio:not(.source).muted, #pulseaudio.source.source-muted { color: ${grey0}; }
       #battery.charging, #battery.full { color: ${green}; }
       #battery.critical:not(.charging) { color: ${red}; }
     '';
-  };
-
-  services = {
-    swayosd.enable = true;
-
-    polkit-gnome.enable = true;
   };
 }

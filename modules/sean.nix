@@ -40,7 +40,7 @@
   home-manager.users.sean = {
     imports = [
       ./home/appearance.nix
-      ./home/desktop-shell.nix
+      ./home/bar.nix
       ./home/editor.nix
       ./home/extra-apps.nix
       ./home/git.nix
