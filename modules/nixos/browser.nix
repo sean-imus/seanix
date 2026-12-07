@@ -67,13 +67,8 @@ in
           key: name:
           lib.nameValuePair "chromium-${key}" {
             name = "Chromium (${name})";
-            genericName = "Web Browser";
             exec = "chromium-${key} %U";
             icon = "chromium";
-            categories = [
-              "Network"
-              "WebBrowser"
-            ];
             mimeType = mimeTypes;
           }
         ) profiles;
