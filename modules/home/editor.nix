@@ -171,5 +171,29 @@ in
     ];
   };
 
-  xdg.dataFile = hideDesktopEntries config.programs.nixvim.build.packageUnchecked [ "nvim" ];
+  xdg = {
+    dataFile = hideDesktopEntries config.programs.nixvim.build.packageUnchecked [ "nvim" ];
+
+    desktopEntries.nvim-foot = {
+      name = "Neovim";
+      exec = "foot nvim %F";
+      noDisplay = true;
+    };
+
+    mimeApps = {
+      enable = true;
+      defaultApplications = lib.genAttrs [
+        "application/json"
+        "application/toml"
+        "application/x-shellscript"
+        "application/x-yaml"
+        "application/yaml"
+        "text/markdown"
+        "text/plain"
+        "text/x-markdown"
+        "text/x-nix"
+        "text/x-python"
+      ] (_: "nvim-foot.desktop");
+    };
+  };
 }

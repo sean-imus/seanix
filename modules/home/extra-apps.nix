@@ -12,6 +12,8 @@ in
     pkgs.xournalpp
   ];
 
+  programs.imv.enable = true;
+
   programs.mpv = {
     enable = true;
     config = {
@@ -30,15 +32,40 @@ in
         "startcenter"
         "xsltfilter"
       ]
-      // hideDesktopEntries pkgs.mpv [ "mpv" ];
+      // hideDesktopEntries pkgs.mpv [ "mpv" ]
+      // hideDesktopEntries pkgs.imv [
+        "imv"
+        "imv-dir"
+      ];
 
     mimeApps = {
       enable = true;
       defaultApplications = {
-        "text/markdown" = "writer.desktop";
-        "text/plain" = "writer.desktop";
-        "text/x-markdown" = "writer.desktop";
-      };
+        "application/pdf" = "com.github.xournalpp.xournalpp.desktop";
+      }
+      // lib.genAttrs [
+        "image/avif"
+        "image/bmp"
+        "image/gif"
+        "image/jpeg"
+        "image/png"
+        "image/svg+xml"
+        "image/tiff"
+        "image/webp"
+      ] (_: "imv-dir.desktop")
+      // lib.genAttrs [
+        "audio/flac"
+        "audio/mp4"
+        "audio/mpeg"
+        "audio/ogg"
+        "audio/opus"
+        "audio/x-wav"
+        "video/mp4"
+        "video/quicktime"
+        "video/webm"
+        "video/x-matroska"
+        "video/x-msvideo"
+      ] (_: "mpv.desktop");
     };
   };
 }
