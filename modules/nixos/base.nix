@@ -1,3 +1,4 @@
+{ pkgs, ... }:
 {
   boot = {
     loader = {
@@ -29,6 +30,7 @@
   users.users.sean.extraGroups = [ "networkmanager" ];
 
   services = {
+    udev.packages = [ pkgs.libmtp.out ];
     fwupd.enable = true;
     speechd.enable = false;
     gnome.gnome-keyring.enable = false;
