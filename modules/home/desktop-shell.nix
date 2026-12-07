@@ -1,6 +1,4 @@
 let
-  bg1 = "#343f44";
-  bg3 = "#475258";
   grey0 = "#7a8478";
   fg = "#d3c6aa";
   red = "#e67e80";
@@ -85,31 +83,8 @@ in
   };
 
   services = {
-    mako = {
-      enable = true;
-      settings = {
-        font = "JetBrainsMono Nerd Font 10";
-        background-color = bg1;
-        text-color = fg;
-        border-color = green;
-        progress-color = "over ${bg3}";
-        border-size = 2;
-        default-timeout = 6000;
-        "urgency=critical" = {
-          border-color = red;
-          default-timeout = 0;
-        };
-        "mode=do-not-disturb".invisible = 1;
-      };
-    };
-
     swayosd.enable = true;
 
     polkit-gnome.enable = true;
-  };
-
-  wayland.windowManager.niri.settings.binds = {
-    "Mod+Shift+D".spawn-sh = "makoctl mode -t do-not-disturb";
-    "Mod+Shift+N".spawn-sh = "makoctl dismiss -a";
   };
 }
