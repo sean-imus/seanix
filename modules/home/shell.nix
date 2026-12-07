@@ -1,12 +1,9 @@
 {
   inputs,
-  lib,
   pkgs,
   ...
 }:
 let
-  hideDesktopEntries = import ../lib/hide-desktop-entries.nix { inherit lib pkgs; };
-
   bg0 = "#2d353b";
   bg1 = "#343f44";
   grey0 = "#7a8478";
@@ -101,14 +98,6 @@ in
 
     carapace.enable = true;
 
-    btop = {
-      enable = true;
-      settings = {
-        update_ms = 1000;
-        color_theme = "everforest-dark-medium";
-      };
-    };
-
     fastfetch.enable = true;
 
     nix-index-database.comma.enable = true;
@@ -131,6 +120,4 @@ in
       ncdu
     ];
   };
-
-  xdg.dataFile = hideDesktopEntries pkgs.btop [ "btop" ];
 }
