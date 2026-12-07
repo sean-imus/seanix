@@ -39,7 +39,7 @@ in
     cursor.hide-when-typing = true;
 
     layout = {
-      gaps = 6;
+      gaps = 2;
       background-color = "#000000";
       always-center-single-column = { };
       default-column-width.proportion = 0.5;
