@@ -4,6 +4,7 @@
     ./nixos/audio.nix
     ./nixos/base.nix
     ./nixos/bluetooth.nix
+    ./nixos/browser.nix
     ./nixos/claude-code.nix
     ./nixos/clipboard.nix
     ./nixos/disk.nix
