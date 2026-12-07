@@ -73,6 +73,7 @@ in
       "Mod+F".maximize-column = { };
       "Mod+Shift+F".fullscreen-window = { };
       "Mod+Ctrl+F".maximize-window-to-edges = { };
+      "Mod+Shift+0".expand-column-to-available-width = { };
 
       "Mod+Minus".set-column-width = "-10%";
       "Mod+Plus".set-column-width = "+10%";
@@ -81,6 +82,8 @@ in
 
       "Mod+V".toggle-window-floating = { };
       "Mod+Shift+V".switch-focus-between-floating-and-tiling = { };
+
+      "Mod+NumberSign".show-hotkey-overlay = { };
 
       "Mod+Escape" = {
         _props.allow-inhibiting = false;
