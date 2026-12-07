@@ -58,8 +58,6 @@ in
 
     prefer-no-csd = { };
 
-    screenshot-path = "~/Screenshots/%Y-%m-%d %H-%M-%S.png";
-
     clipboard.disable-primary = { };
   };
 }

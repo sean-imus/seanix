@@ -79,9 +79,6 @@ in
       "Mod+V".toggle-window-floating = { };
       "Mod+Shift+V".switch-focus-between-floating-and-tiling = { };
 
-      "Mod+C".screenshot = { };
-      "Mod+Shift+C".screenshot-window = { };
-
       "Mod+Escape" = {
         _props.allow-inhibiting = false;
         toggle-keyboard-shortcuts-inhibit = { };
