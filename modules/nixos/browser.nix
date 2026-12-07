@@ -23,6 +23,12 @@ let
     ]
     ++ lib.optional (key == "privat") claude;
 
+  mimeTypes = [
+    "text/html"
+    "x-scheme-handler/http"
+    "x-scheme-handler/https"
+  ];
+
   updateUrl = builtins.toJSON {
     external_update_url = "https://clients2.google.com/service/update2/crx";
   };
@@ -30,7 +36,10 @@ in
 {
   programs.chromium = {
     enable = true;
-    extraOpts.PasswordManagerEnabled = false;
+    extraOpts = {
+      DefaultBrowserSettingEnabled = false;
+      PasswordManagerEnabled = false;
+    };
     initialPrefs.browser.custom_chrome_frame = false;
   };
 
@@ -39,6 +48,7 @@ in
       home.packages = lib.mapAttrsToList (
         key: _:
         pkgs.writeShellScriptBin "chromium-${key}" ''
+          export CHROME_DESKTOP=chromium-${key}.desktop
           exec ${lib.getExe pkgs.chromium} \
             --password-store=basic \
             --user-data-dir="$HOME/.config/chromium-${key}" "$@"
@@ -64,20 +74,12 @@ in
               "Network"
               "WebBrowser"
             ];
-            mimeType = [
-              "text/html"
-              "x-scheme-handler/http"
-              "x-scheme-handler/https"
-            ];
+            mimeType = mimeTypes;
           }
         ) profiles;
         mimeApps = {
           enable = true;
-          defaultApplications = lib.genAttrs [
-            "text/html"
-            "x-scheme-handler/http"
-            "x-scheme-handler/https"
-          ] (_: "chromium-privat.desktop");
+          defaultApplications = lib.genAttrs mimeTypes (_: "chromium-privat.desktop");
         };
       };
     }
