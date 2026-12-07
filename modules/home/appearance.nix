@@ -2,6 +2,7 @@
 {
   gtk = {
     enable = true;
+    colorScheme = "dark";
     theme = {
       name = "Everforest-Dark";
       package = pkgs.everforest-gtk-theme;
