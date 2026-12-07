@@ -9,6 +9,7 @@ in
 {
   home.packages = [
     pkgs.libreoffice-stable
+    pkgs.xournalpp
   ];
 
   programs.mpv = {
