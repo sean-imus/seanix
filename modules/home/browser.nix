@@ -4,7 +4,28 @@
   ...
 }:
 let
-  hideDesktopEntries = import ../lib/hide-desktop-entries.nix { inherit lib pkgs; };
+  profiles = {
+    work-admin = "Work-Admin";
+    work-normal = "Work-Normal";
+    school = "School";
+    privat = "Privat";
+  };
+
+  ublockLite = "ddkjiahejlhfcafbddmgiahcphecmpfh";
+  vimium = "dbepggeogbaibhgnhhndojpepiihcmeb";
+  claude = "fcoeoabgfenejglbffodgkkbkcdhcgfn";
+
+  extensionsFor =
+    key:
+    [
+      ublockLite
+      vimium
+    ]
+    ++ lib.optional (key == "privat") claude;
+
+  updateUrl = builtins.toJSON {
+    external_update_url = "https://clients2.google.com/service/update2/crx";
+  };
 
   bg0 = [
     45
@@ -37,23 +58,6 @@ let
     128
   ];
 
-  profiles = {
-    work-admin = "Work-Admin";
-    work-normal = "Work-Normal";
-    school = "School";
-    privat = "Privat";
-  };
-
-  ublockLite = "ddkjiahejlhfcafbddmgiahcphecmpfh";
-  vimium = "dbepggeogbaibhgnhhndojpepiihcmeb";
-  claude = "fcoeoabgfenejglbffodgkkbkcdhcgfn";
-
-  commonExtensions = [
-    ublockLite
-    vimium
-  ];
-  extensionsFor = key: commonExtensions ++ lib.optional (key == "privat") claude;
-
   everforestTheme = pkgs.writeTextDir "manifest.json" (
     builtins.toJSON {
       manifest_version = 3;
@@ -76,21 +80,14 @@ let
       };
     }
   );
-
-  updateUrl = builtins.toJSON {
-    external_update_url = "https://clients2.google.com/service/update2/crx";
-  };
 in
 {
-  programs.chromium.enable = true;
-
   home.packages = lib.mapAttrsToList (
     key: _:
     pkgs.writeShellScriptBin "chromium-${key}" ''
-      exec chromium \
+      exec ${lib.getExe pkgs.chromium} \
         --password-store=basic \
         --force-dark-mode \
-        --enable-features=WebUIDarkMode \
         --load-extension=${everforestTheme} \
         --user-data-dir="$HOME/.config/chromium-${key}" "$@"
     ''
@@ -139,6 +136,5 @@ in
         "x-scheme-handler/https"
       ] (_: "chromium-privat.desktop");
     };
-    dataFile = hideDesktopEntries pkgs.chromium [ "chromium-browser" ];
   };
 }
