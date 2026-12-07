@@ -33,7 +33,6 @@ in
     pkgs.writeShellScriptBin "chromium-${key}" ''
       exec ${lib.getExe pkgs.chromium} \
         --password-store=basic \
-        --force-dark-mode \
         --user-data-dir="$HOME/.config/chromium-${key}" "$@"
     ''
   ) profiles;
