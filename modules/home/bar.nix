@@ -15,7 +15,7 @@ in
     settings.main = {
       layer = "top";
       position = "bottom";
-      height = 18;
+      height = 16;
       spacing = 6;
       modules-left = [ "clock" ];
       modules-right = [

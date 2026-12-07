@@ -185,7 +185,7 @@ in
 
       programs.waybar = {
         settings.main = {
-          modules-left = [ "custom/recording" ];
+          modules-left = lib.mkAfter [ "custom/recording" ];
           "custom/recording" = {
             exec = "pgrep -f [g]pu-screen-recorder >/dev/null && echo REC || true";
             interval = 1;
