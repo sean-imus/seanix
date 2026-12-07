@@ -2,14 +2,6 @@
 let
   green = "#a7c080";
 
-  presets._children = map (proportion: { inherit proportion; }) [
-    0.25
-    0.33333
-    0.5
-    0.66667
-    0.75
-  ];
-
   spawnAtStartup = command: { spawn-at-startup._args = command; };
 in
 {
@@ -22,6 +14,12 @@ in
         "-m"
         "fill"
       ])
+      {
+        window-rule = {
+          match._props.app-id = "^libreoffice-";
+          open-maximized-to-edges = false;
+        };
+      }
     ];
 
     input = {
@@ -43,10 +41,8 @@ in
     layout = {
       gaps = 6;
       background-color = "#000000";
-      center-focused-column = "on-overflow";
       always-center-single-column = { };
-      preset-column-widths = presets;
-      preset-window-heights = presets;
+      default-column-width.proportion = 0.5;
       focus-ring = {
         width = 2;
         active-color = green;

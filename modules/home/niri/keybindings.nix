@@ -29,7 +29,10 @@ in
         _props.allow-inhibiting = false;
         toggle-overview = { };
       };
-      "Mod+Q".close-window = { };
+      "Mod+Q" = {
+        _props.repeat = false;
+        close-window = { };
+      };
 
       "Mod+H".focus-column-left = { };
       "Mod+J".focus-window-or-workspace-down = { };
