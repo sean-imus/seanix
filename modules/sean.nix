@@ -46,6 +46,7 @@
       ./home/git.nix
       ./home/launcher.nix
       ./home/niri
+      ./home/publish
       ./home/shell.nix
       ./home/terminal.nix
     ];
