@@ -21,6 +21,7 @@
     ./nixos/printing.nix
     ./nixos/rdp-work.nix
     ./nixos/secrets.nix
+    ./nixos/tailscale.nix
     ./nixos/virtualisation.nix
     ./nixos/wifi.nix
 
